@@ -104,7 +104,7 @@ export const useMeals = (
         isSaving: state.isSaving,
         meals: query.data ?? [],
         pendingSlots: state.pendingSlots,
-        retry: () => {
+        retry: (): void => {
             void query.refetch();
         },
         saveEntryCell,

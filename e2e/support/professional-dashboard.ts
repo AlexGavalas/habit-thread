@@ -27,9 +27,12 @@ export const acceptClientInvitation = async (
         }),
     ).toBeDisabled();
     await page.goto('/connections');
-    await expect(page.getByText(E2E_USER.email)).toBeVisible();
+    const invitationEmail = page
+        .getByText(E2E_USER.email, { exact: true })
+        .filter({ visible: true });
+    await expect(invitationEmail).toBeVisible();
     await page.getByRole('button', { exact: true, name: 'Accept' }).click();
-    await expect(page.getByText(E2E_USER.email)).not.toBeVisible();
+    await expect(invitationEmail).toHaveCount(0);
 };
 
 export const test = base.extend<{

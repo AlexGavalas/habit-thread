@@ -74,17 +74,17 @@ const renderMealPlan = (): ReturnType<typeof renderWithUser> & {
     );
     return {
         ...view,
-        cleanup: () => {
+        cleanup: (): void => {
             view.unmount();
             week.unmount();
             queryClient.clear();
         },
-        goToNextWeek: () => {
+        goToNextWeek: (): void => {
             act(() => {
                 week.result.current.nextWeek();
             });
         },
-        respondWithMeals: (meals) => {
+        respondWithMeals: (meals): void => {
             responses.set(mealsUrl, Response.json({ data: meals }));
         },
     };

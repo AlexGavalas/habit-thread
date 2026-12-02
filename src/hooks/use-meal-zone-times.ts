@@ -56,7 +56,7 @@ export const useMealZoneTimes = (
         effectiveFrom: data?.effectiveFrom,
         isError,
         isFetching,
-        retry: () => {
+        retry: (): void => {
             void refetch();
         },
         times: data?.data ?? DEFAULT_MEAL_ZONE_TIMES,

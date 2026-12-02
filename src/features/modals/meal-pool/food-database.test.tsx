@@ -45,7 +45,7 @@ const renderFoods = (): ReturnType<typeof renderWithUser> & {
     });
     return {
         ...view,
-        cleanup: () => {
+        cleanup: (): void => {
             view.unmount();
             client.clear();
         },

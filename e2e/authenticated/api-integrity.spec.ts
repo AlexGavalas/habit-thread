@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { z } from 'zod';
 
 import en from '../../public/locales/en/common.json';
+import { connectionsResponseSchema } from '../../src/schemas/connection';
 import { getResponseSchema } from '../../src/schemas/meal';
 import { weeklyMealZoneSchema } from '../../src/schemas/weekly-meal-zone';
 import { E2E_USER, authenticateE2eUser } from '../support/auth';
@@ -152,14 +153,18 @@ test('accepts a connection request atomically and removes the connection', async
     await expect(
         page.getByRole('button', { exact: true, name: 'Accept' }),
     ).toBeHidden();
-    await expect(
-        page.getByText('Connection migration test', { exact: true }),
-    ).toBeVisible();
-    const reciprocal = (await (
-        await other.request.get('/api/v1/connection')
-    ).json()) as { data: unknown[] };
+    const connection = page.getByRole('listitem').filter({
+        has: page.getByRole('button', {
+            name: en.generic.actions.more_actions,
+        }),
+        hasText: 'Connection migration test',
+    });
+    await expect(connection).toBeVisible();
+    const reciprocal = connectionsResponseSchema.parse(
+        await (await other.request.get('/api/v1/connection')).json(),
+    );
     expect(reciprocal.data).toHaveLength(1);
-    await page
+    await connection
         .getByRole('button', { name: en.generic.actions.more_actions })
         .click();
     await page
@@ -174,8 +179,6 @@ test('accepts a connection request atomically and removes the connection', async
             name: en.connections.manage_connections.remove_connection,
         })
         .click();
-    await expect(
-        page.getByText('Connection migration test', { exact: true }),
-    ).toBeHidden();
+    await expect(connection).toHaveCount(0);
     await other.close();
 });

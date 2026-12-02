@@ -169,6 +169,7 @@ export const FoodDatabaseSearch = ({
                         href="https://doi.org/10.25826/Data20251217-134202-0"
                         rel="noreferrer"
                         target="_blank"
+                        underline="always"
                     >
                         BLS 4.0
                     </Anchor>{' '}
@@ -177,6 +178,7 @@ export const FoodDatabaseSearch = ({
                         href="https://world.openfoodfacts.org/"
                         rel="noreferrer"
                         target="_blank"
+                        underline="always"
                     >
                         Open Food Facts
                     </Anchor>{' '}

@@ -71,6 +71,9 @@ for (const width of [390, 1280]) {
         async ({ page }) => {
             await page.setViewportSize({ height: 900, width });
             await page.goto('/settings?tab=advanced');
+            await expect(
+                page.getByRole('switch', { name: /^Tomorrow's meals/ }),
+            ).toBeEnabled();
             const section = page.getByRole('region', {
                 name: 'Export your account data',
             });

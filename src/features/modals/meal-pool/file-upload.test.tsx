@@ -29,7 +29,7 @@ const renderImport = async (): Promise<
     );
     return {
         ...view,
-        cleanup: () => {
+        cleanup: (): void => {
             view.unmount();
             client.clear();
         },

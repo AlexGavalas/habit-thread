@@ -124,7 +124,7 @@ export const useWeeklyMealZones = (
             mutation.isPending &&
             mutation.variables.weekStart === weekStart &&
             mutation.variables.ownerUserId === ownerUserId,
-        retry: () => {
+        retry: (): void => {
             void query.refetch();
         },
         save,
