@@ -15,7 +15,5 @@
     "ignoreDependencies": [
         // Next.js resolves this marker internally; no npm package is required.
         "server-only",
-        // Jest loads jest.config.ts through ts-node at runtime.
-        "ts-node",
     ],
 }
