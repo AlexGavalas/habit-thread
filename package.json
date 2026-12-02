@@ -84,6 +84,8 @@
         "@commitlint/cli": "21.3.0",
         "@commitlint/config-conventional": "21.3.0",
         "@playwright/test": "1.65.1",
+        "@swc/core": "1.16.22",
+        "@swc/jest": "0.2.39",
         "@testing-library/dom": "10.4.2",
         "@testing-library/jest-dom": "8.0.0",
         "@testing-library/react": "16.3.3",
@@ -109,8 +111,6 @@
         "oxfmt": "0.80.0",
         "oxlint": "1.95.0",
         "oxlint-tsgolint": "7.0.2009",
-        "ts-jest": "29.4.15",
-        "ts-node": "10.9.2",
-        "typescript": "6.0.3"
+        "typescript": "7.0.2"
     }
 }

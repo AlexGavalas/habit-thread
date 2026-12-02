@@ -1,9 +1,7 @@
-import type { Config } from 'jest';
-import { pathsToModuleNameMapper } from 'ts-jest';
-
 import tsconfig from './tsconfig.json' with { type: 'json' };
 
-const config: Config = {
+/** @type {import('jest').Config} */
+const config = {
     clearMocks: true,
 
     collectCoverage: false,
@@ -23,9 +21,14 @@ const config: Config = {
     },
 
     moduleNameMapper: {
-        ...pathsToModuleNameMapper(tsconfig.compilerOptions.paths, {
-            prefix: '<rootDir>/',
-        }),
+        ...Object.fromEntries(
+            Object.entries(tsconfig.compilerOptions.paths).map(
+                ([alias, paths]) => [
+                    `^${RegExp.escape(alias).replace('\\*', '(.*)')}$`,
+                    paths.map((path) => `<rootDir>/${path.replace('*', '$1')}`),
+                ],
+            ),
+        ),
         '\\.css$': 'identity-obj-proxy',
     },
     modulePaths: [tsconfig.compilerOptions.rootDir],
@@ -42,9 +45,14 @@ const config: Config = {
 
     transform: {
         '^.+\\.[jt]sx?$': [
-            'ts-jest',
+            '@swc/jest',
             {
-                tsconfig: './tsconfig.test.json',
+                jsc: {
+                    parser: { syntax: 'typescript', tsx: true },
+                    target: 'es2020',
+                    transform: { react: { runtime: 'automatic' } },
+                },
+                module: { type: 'commonjs' },
             },
         ],
     },

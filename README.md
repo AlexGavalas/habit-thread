@@ -88,8 +88,11 @@ The configuration in `knip.jsonc` relies on automatic framework and tooling plug
 including Next.js App Router routes, Jest tests, and Drizzle schemas. Playwright entry
 points are listed explicitly and its configuration is analyzed without executing it,
 so no E2E credentials, database, or running app are needed. The only dependency
-exceptions are Next.js's internally resolved `server-only` marker and Jest's runtime
-`ts-node` configuration loader.
+exception is Next.js's internally resolved `server-only` marker.
+
+Jest uses `@swc/jest` to transpile TypeScript and TSX independently of Next.js.
+Its JavaScript configuration derives module aliases from `tsconfig.json`; type
+checking runs separately through `mise exec -- pnpm check:types`.
 
 For a broader audit of unused files and exports, run `mise exec -- pnpm exec knip`.
 Keep explicit Playwright entry points in sync if its setup or teardown files change.
