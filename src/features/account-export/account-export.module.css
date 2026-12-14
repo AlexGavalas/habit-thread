@@ -1,10 +1,12 @@
 .section h3 {
     margin: 0 0 var(--mantine-spacing-sm);
+    line-height: 28px;
 }
 
 .section p {
     margin: 0 0 var(--mantine-spacing-md);
     color: var(--mantine-color-dimmed);
+    line-height: 24px;
 }
 
 .section p:last-child {
