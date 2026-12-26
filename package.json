@@ -41,7 +41,7 @@
         "validate": "pnpm lint && pnpm check:format && pnpm check:types"
     },
     "dependencies": {
-        "@ai-sdk/openai": "4.0.142",
+        "@ai-sdk/openai": "4.0.143",
         "@date-fns/tz": "1.5.0",
         "@fontsource-variable/noto-sans": "5.3.1",
         "@mantine/carousel": "9.9.1",
@@ -52,7 +52,7 @@
         "@mantine/modals": "9.9.1",
         "@mantine/notifications": "9.9.1",
         "@tanstack/react-query": "5.108.9",
-        "ai": "7.1.16",
+        "ai": "7.1.18",
         "cheerio": "1.2.0",
         "date-fns": "4.4.0",
         "dayjs": "1.11.23",
@@ -61,7 +61,7 @@
         "embla-carousel-react": "8.6.0",
         "i18next": "27.2.16",
         "iconoir-react": "7.12.2",
-        "jotai": "3.1.0",
+        "jotai": "3.1.1",
         "jszip": "3.10.2",
         "lodash": "4.18.1",
         "mammoth": "1.13.1",
@@ -108,8 +108,8 @@
         "knip": "6.57.0",
         "lint-staged": "17.7.1",
         "next-router-mock": "1.0.5",
-        "oxfmt": "0.83.0",
-        "oxlint": "1.98.0",
+        "oxfmt": "0.84.0",
+        "oxlint": "1.99.0",
         "oxlint-tsgolint": "7.1.2000",
         "typescript": "7.1.2"
     }
